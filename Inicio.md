@@ -49,8 +49,6 @@
 | `df.info()`            | Imprime información general del DataFrame, como tipos de datos y valores nulos. | `No aplica` |
 | `df.describe()`        | Retorna estadísticas descriptivas de las columnas numéricas. | `DataFrame` |
 
-## 3. BASES DATAFRAME Y SERIES
-
 ### 3.2. Bases DataFrame: Modificación y Borrado
 
 | **Función o elemento**  | **Descripción**  | **Tipo de retorno** |
@@ -60,8 +58,6 @@
 | `df["col"] = df["col"] * 2` | Modifica todos los valores en la columna `"col"`, duplicándolos. | `No aplica` |
 | `df = df.drop(0, axis=0)` | Borra la fila con índice `0` del DataFrame. | `No aplica` |
 | `df = df.drop(columns="col")` | Borra la columna `"col"` del DataFrame. | `No aplica` |
-
----
 
 ### 3.3. Bases Series: Lectura, Impresión y Retorno de Información
 
