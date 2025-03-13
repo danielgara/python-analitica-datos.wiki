@@ -48,3 +48,37 @@
 | `df.tail(n)`           | Retorna las últimas `n` filas del DataFrame (por defecto retorna las últimas 5). | `DataFrame` |
 | `df.info()`            | Imprime información general del DataFrame, como tipos de datos y valores nulos. | `No aplica` |
 | `df.describe()`        | Retorna estadísticas descriptivas de las columnas numéricas. | `DataFrame` |
+
+## 3. BASES DATAFRAME Y SERIES
+
+### 3.2. Bases DataFrame: Modificación y Borrado
+
+| **Función o elemento**  | **Descripción**  | **Tipo de retorno** |
+|-------------------------|-----------------|---------------------|
+| `df.loc[0, "col"] = 5` | Modifica el valor almacenado en la columna `"col"`, en la fila con índice `0`, y lo reemplaza por `5`. Si `"col"` no existe, la crea. | `No aplica` |
+| `df["col"] = "Hola"`   | Modifica todos los valores en la columna `"col"` y los reemplaza por `"Hola"`. Si `"col"` no existe, la crea con el valor `"Hola"`. | `No aplica` |
+| `df["col"] = df["col"] * 2` | Modifica todos los valores en la columna `"col"`, duplicándolos. | `No aplica` |
+| `df = df.drop(0, axis=0)` | Borra la fila con índice `0` del DataFrame. | `No aplica` |
+| `df = df.drop(columns="col")` | Borra la columna `"col"` del DataFrame. | `No aplica` |
+
+---
+
+### 3.3. Bases Series: Lectura, Impresión y Retorno de Información
+
+| **Función o elemento**  | **Descripción**  | **Tipo de retorno** |
+|-------------------------|-----------------|---------------------|
+| `s`                    | Retorna la `Series` completa. | `Series` |
+| `print(s)`             | Imprime la `Series` en formato texto. | `No aplica` |
+| `display(s)`           | Imprime la `Series` en formato tabla mejorado. | `No aplica` |
+| `s.iloc[0]`            | Retorna el primer valor de la `Series` (sin importar el índice). | `Escalar` |
+| `s.loc[0]`            | Retorna el valor de la `Series` asociado al índice `0` (aplica cuando los índices son números). | `Escalar` |
+| `s.loc["col"]`         | Retorna el valor de la `Series` asociado al índice `"col"` (aplica cuando los índices son texto). | `Escalar` |
+| `s.index.tolist()`     | Retorna una lista con los índices de la `Series`. | `List` |
+| `s.value_counts()`     | Retorna la cantidad de veces que aparece cada valor en la `Series`. Ignora valores `NaN` por defecto. Para incluirlos, usar `dropna=False`. | `Series` |
+| `s.sort_values()`      | Retorna los valores de la `Series` ordenados de menor a mayor (o de mayor a menor con `ascending=False`). | `Series` |
+| `s.mean()`             | Retorna el promedio de los valores de la `Series`. | `Escalar` |
+| `s.sum()`             | Retorna la suma de los valores de la `Series`. | `Escalar` |
+| `s.min()`             | Retorna el valor mínimo de la `Series`. | `Escalar` |
+| `s.max()`             | Retorna el valor máximo de la `Series`. | `Escalar` |
+| `s[s > 5]`            | Retorna los valores de la `Series` que cumplen la condición definida (en este caso, los valores mayores a `5`). | `Series` |
+| `s_filtrada = s[s > 5]` | Crea una nueva variable `Series` con los valores mayores a `5` de la `Series` `"s"`. | `No aplica` |
