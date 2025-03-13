@@ -10,3 +10,41 @@
 | `np`            | Representa la librería **NumPy**     |
 | `df`            | Representa una variable que contiene un **DataFrame** |
 | `s`             | Representa una variable que contiene una **Series** |
+
+## 2. RECOLECCIÓN Y LECTURA DE DATOS
+
+### 2.1. Lectura de datos
+
+| **Función o elemento**  | **Descripción**  | **Tipo de retorno** | **Guardado** |
+|-------------------------|-----------------|---------------------|--------------|
+| `pd.read_csv()`        | Carga datos delimitados desde un archivo o URL; usa la coma como delimitador predeterminado. | `DataFrame` | `df.to_csv()` |
+| `pd.read_excel()`      | Lee datos tabulares desde un archivo Excel en formato XLS o XLSX. | `DataFrame` | `df.to_excel()` |
+| `pd.read_html()`       | Lee todas las tablas encontradas en un documento HTML dado. | `Lista de DataFrame` | `df.to_html()` |
+| `pd.read_xml()`        | Lee una tabla de datos desde un archivo XML. | `DataFrame` | `df.to_xml()` |
+| `pd.read_stata()`      | Lee un conjunto de datos en formato de archivo Stata. | `DataFrame` | `df.to_stata()` |
+
+## 3. BASES DATAFRAME Y SERIES
+
+### 3.1. Bases DataFrame: Lectura, Impresión y Retorno de Información
+
+| **Función o elemento**  | **Descripción**  | **Tipo de retorno** |
+|-------------------------|-----------------|---------------------|
+| `df`                   | Retorna el DataFrame completo. | `DataFrame` |
+| `print(df)`            | Imprime el DataFrame en formato texto. | `No aplica` |
+| `display(df)`          | Imprime el DataFrame en formato tabla mejorado. | `No aplica` |
+| `df.iloc[0]`           | Retorna la primera fila del DataFrame (sin importar el índice de filas). | `Series` |
+| `s_primera_fila = df.iloc[0]` | Crea una variable `Series` que contiene los datos asociados a la primera fila (sin importar el índice de filas). | `No aplica` |
+| `df.loc[0]`            | Retorna la fila del DataFrame asociado al índice de fila 0. | `Series` |
+| `s_fila_0 = df.loc[0]` | Crea una variable `Series` que contiene los datos asociados a la fila con el índice de fila 0. | `No aplica` |
+| `df.loc[0, "col"]`     | Retorna el valor almacenado en la columna `"col"` correspondiente a la fila con índice 0. | `Escalar` |
+| `df[["col1","col2","col3"]]` | Retorna un DataFrame que solo contiene las columnas `"col1"`, `"col2"` y `"col3"` del DataFrame original. | `DataFrame` |
+| `df["col"]`            | Retorna una columna específica del DataFrame. | `Series` |
+| `s_col = df["col"]`    | Crea una variable `Series` que contiene los valores de la columna `"col"` del DataFrame. | `No aplica` |
+| `df["col"][0]`         | Retorna el valor almacenado en la columna `"col"` correspondiente a la fila con índice 0. | `Escalar` |
+| `df.columns.tolist()`  | Retorna una lista con los índices de las columnas. | `List` |
+| `df.index.tolist()`    | Retorna una lista con los índices de las filas. | `List` |
+| `df.dtypes`            | Retorna los tipos de los datos de las columnas. | `Series` |
+| `df.head(n)`           | Retorna las primeras `n` filas del DataFrame (por defecto retorna las primeras 5). | `DataFrame` |
+| `df.tail(n)`           | Retorna las últimas `n` filas del DataFrame (por defecto retorna las últimas 5). | `DataFrame` |
+| `df.info()`            | Imprime información general del DataFrame, como tipos de datos y valores nulos. | `No aplica` |
+| `df.describe()`        | Retorna estadísticas descriptivas de las columnas numéricas. | `DataFrame` |
